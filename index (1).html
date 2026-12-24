@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>চাকরি প্রস্তুতি টাস্ক</title>
+<meta name="claude:search" content="বাংলাদেশের ১৩–২০তম গ্রেডের সরকারি চাকরি প্রস্তুতির ক্লাসিক ধাঁচের ওয়েবসাইট। প্রশ্নোত্তর পড়ে শেখা যায়, লিখে বা অপশন বেছে টাস্ক ও মডেল টেস্ট দেওয়া যায়। ভুল উত্তর আলাদা খাতায় থাকে এবং নিজের প্রশ্ন যোগ করা যায়।">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1e8;--card:#fffdf8;--ink:#1d2233;--soft:#5b6072;--line:#d5cdb8;--navy:#1f2f57;--gold:#a8842c;--onnavy:#fbf7ea;--ok:#1d6b43;--red:#a52a2a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11141d;--card:#1a1f2c;--ink:#e8e4d8;--soft:#a5a8b5;--line:#373d4e;--navy:#26355f;--gold:#d5b25c;--onnavy:#fbf7ea;--ok:#6fd19e;--red:#ff9088;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11141d;--card:#1a1f2c;--ink:#e8e4d8;--soft:#a5a8b5;--line:#373d4e;--navy:#26355f;--gold:#d5b25c;--onnavy:#fbf7ea;--ok:#6fd19e;--red:#ff9088;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Serif Bengali',serif}
+header{background:var(--navy);color:var(--onnavy);text-align:center;padding:22px 16px 16px;border-bottom:4px double var(--gold)}
+header h1{margin:0;font-size:1.65rem}header p{margin:4px 0 0;font-size:.9rem;opacity:.85}
+nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav div{display:flex;flex-wrap:wrap;justify-content:center;max-width:860px;margin:auto}
+nav button{border:0;border-radius:0;background:none;border-bottom:3px solid transparent;padding:9px 13px}nav button.on{border-color:var(--gold);color:var(--gold)}
+main{max-width:760px;margin:auto;padding:20px 16px 40px;min-height:60vh}
+h2{font-size:1.3rem;border-bottom:3px double var(--line);padding-bottom:4px;margin:22px 0 12px}
+p{color:var(--soft);margin:6px 0}
+button,input,textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:8px 14px}
+button{cursor:pointer;font-weight:600}button.go{background:var(--navy);border-color:var(--gold);color:var(--onnavy)}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+input,textarea{width:100%}textarea{min-height:130px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.box{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--navy);padding:14px 16px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.grid .box{margin:0}
+.ans{color:var(--ok);font-weight:600}.bad{color:var(--red);font-weight:600}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;font-weight:400}
+.opt.sel{border:2px solid var(--gold)}.opt.right{border:2px solid var(--ok);color:var(--ok);opacity:1}.opt.wrong{border:2px solid var(--red);color:var(--red);opacity:1}
+.bar{height:8px;background:var(--line);margin:8px 0}.bar i{display:block;height:100%;background:var(--gold)}
+footer{background:var(--navy);color:var(--onnavy);text-align:center;padding:14px;font-size:.85rem;border-top:4px double var(--gold)}
+</style>
+</head>
+<body>
+<header><h1>চাকরি প্রস্তুতি পাঠশালা</h1><p>১৩–২০তম গ্রেডের সরকারি চাকরি · পড়ুন, পরীক্ষা দিন, ভুল শুধরান</p></header>
+<nav><div id="nav"></div></nav>
+<main id="app"><p>পাতা লোড হচ্ছে…</p></main>
+<footer>অনুশীলনের প্রশ্ন, আসল প্রশ্নপত্র নয়। অগ্রগতি, ভুল খাতা ও আপনার যোগ করা প্রশ্ন শুধু এই ব্রাউজারে থাকে।</footer>
+<script src="bank.js"></script>
+<script>
+const D={
+"বাংলা":{
+"সাহিত্য":`চর্যাপদ কে আবিষ্কার করেন?|হরপ্রসাদ শাস্ত্রী, ১৯০৭ সালে
+চর্যাপদ কোথায় পাওয়া যায়?|নেপালের রাজদরবারের গ্রন্থাগারে
+বাংলাদেশের জাতীয় কবি কে?|কাজী নজরুল ইসলাম
+'অগ্নিবীণা' কার কাব্যগ্রন্থ?|কাজী নজরুল ইসলাম
+রবীন্দ্রনাথ কোন গ্রন্থের জন্য নোবেল পান?|গীতাঞ্জলি (ইংরেজি অনুবাদ), ১৯১৩
+'মেঘনাদবধ কাব্য' কার রচনা?|মাইকেল মধুসূদন দত্ত
+'বিষাদ-সিন্ধু'র লেখক কে?|মীর মশাররফ হোসেন
+'পথের পাঁচালী' কার উপন্যাস?|বিভূতিভূষণ বন্দ্যোপাধ্যায়
+'লালসালু' উপন্যাস কে লেখেন?|সৈয়দ ওয়ালীউল্লাহ
+'কবর' নাটকটি কার?|মুনীর চৌধুরী
+'নীলদর্পণ' কে রচনা করেন?|দীনবন্ধু মিত্র`,
+"সন্ধি ও সমাস":`'বিদ্যালয়'-এর সন্ধি বিচ্ছেদ?|বিদ্যা + আলয়
+'পরীক্ষা'-এর সন্ধি বিচ্ছেদ?|পরি + ঈক্ষা
+'নয়ন'-এর সন্ধি বিচ্ছেদ?|নে + অন
+'উচ্ছ্বাস'-এর সন্ধি বিচ্ছেদ?|উৎ + শ্বাস
+'সিংহাসন' কোন সমাস?|মধ্যপদলোপী কর্মধারয়
+'ত্রিফলা' কোন সমাস?|দ্বিগু
+'নীলকণ্ঠ' কোন সমাস?|বহুব্রীহি
+'দম্পতি' কোন সমাস?|দ্বন্দ্ব`,
+"শব্দ ও বানান":`'কৃতজ্ঞ'-এর বিপরীত শব্দ?|কৃতঘ্ন
+'অনুরাগ'-এর বিপরীত শব্দ?|বিরাগ
+'আবির্ভাব'-এর বিপরীত শব্দ?|তিরোভাব
+'সূর্য'-এর তিনটি সমার্থক শব্দ?|রবি, ভানু, দিবাকর
+'পানি'-র তিনটি সমার্থক শব্দ?|জল, বারি, সলিল
+শুদ্ধ বানান: মুমুর্ষু / মুমূর্ষু?|মুমূর্ষু
+শুদ্ধ বানান: সমিচীন / সমীচীন?|সমীচীন
+শুদ্ধ বানান: পিপিলিকা / পিপীলিকা?|পিপীলিকা`,
+"বাগধারা ও এক কথায়":`'অকাল কুষ্মাণ্ড' অর্থ কী?|অপদার্থ
+'গোঁফখেজুরে' অর্থ কী?|খুব অলস
+'অমাবস্যার চাঁদ' অর্থ কী?|দুর্লভ বস্তু বা ব্যক্তি
+'তাসের ঘর' অর্থ কী?|ক্ষণস্থায়ী বস্তু
+যা আগে দেখা যায়নি — এক কথায়?|অদৃষ্টপূর্ব
+যিনি ইন্দ্রিয় জয় করেছেন — এক কথায়?|জিতেন্দ্রিয়
+জানার ইচ্ছা — এক কথায়?|জিজ্ঞাসা
+যা বলা হয়নি — এক কথায়?|অনুক্ত`},
+"ইংরেজি":{
+"Grammar":`He is ___ honest man.|an
+She is ___ university student.|a
+I have lived here ___ 2010.|since
+It has been raining ___ two hours.|for
+He is good ___ Mathematics.|at
+The child is afraid ___ dogs.|of
+The man died ___ cholera.|of
+Plural of 'criterion'?|criteria
+Past participle of 'write'?|written
+Change the voice: He writes a letter.|A letter is written by him.
+Change the voice: Open the door.|Let the door be opened.
+Change the narration: He said, "I am ill."|He said that he was ill.`,
+"Vocabulary":`Synonym of 'abundant'?|plentiful
+Synonym of 'brave'?|courageous
+Antonym of 'ancient'?|modern
+Antonym of 'expand'?|contract
+Correct spelling: Comittee / Committee?|Committee
+Correct spelling: Accomodation / Accommodation?|Accommodation
+'A piece of cake' অর্থ?|খুব সহজ কাজ
+'Once in a blue moon' অর্থ?|কালেভদ্রে
+'Break the ice' অর্থ?|আড়ষ্টতা ভেঙে কথা শুরু করা
+'At a stretch' অর্থ?|একটানা`,
+"Translation":`বৃষ্টি হচ্ছে।|It is raining.
+সে এক ঘণ্টা ধরে পড়ছে।|He has been reading for an hour.
+ডাক্তার আসার আগে রোগীটি মারা গেল।|The patient had died before the doctor came.
+আমি যদি পাখি হতাম!|If I were a bird!
+সততাই সর্বোৎকৃষ্ট পন্থা।|Honesty is the best policy.`},
+"গণিত":{
+"পাটিগণিত ১":`৮০-এর ২৫% কত?|২০
+৫০০ টাকায় কিনে ৬০০ টাকায় বেচলে লাভ কত শতাংশ?|(১০০ ÷ ৫০০) × ১০০ = ২০%
+৫০০০ টাকার ৮% হারে ৩ বছরের সরল সুদ?|৫০০০ × ০.০৮ × ৩ = ১২০০ টাকা
+১০,০০০ টাকার ১০% হারে ২ বছরের চক্রবৃদ্ধি সুদ?|১২,১০০ − ১০,০০০ = ২১০০ টাকা
+১২, ১৮, ২৪-এর ল.সা.গু?|৭২
+৩৬, ৪৮, ৬০-এর গ.সা.গু?|১২
+১০, ২০, ৩০, ৪০, ৫০-এর গড়?|৩০`,
+"পাটিগণিত ২":`দুটি সংখ্যার অনুপাত ৩:৫, যোগফল ৮০। সংখ্যা দুটি?|৩০ ও ৫০
+ক একটি কাজ ১০ দিনে, খ ১৫ দিনে করে। একসাথে কত দিন?|১ ÷ (১/১০ + ১/১৫) = ৬ দিন
+১৫০ মিটার ট্রেন ঘণ্টায় ৫৪ কিমি বেগে একটি খুঁটি পার হবে কত সেকেন্ডে?|বেগ ১৫ মি/সে, সময় ১০ সেকেন্ড
+নৌকার বেগ ১০, স্রোত ২ কিমি/ঘণ্টা। অনুকূলে ৩৬ কিমি যেতে সময়?|৩ ঘণ্টা
+দাম ২৫% বাড়লে খরচ ঠিক রাখতে ব্যবহার কত কমাতে হবে?|২০%
+কোনো সংখ্যা ২০% বাড়িয়ে পরে ২০% কমালে কী হয়?|৪% কমে`,
+"বীজগণিত":`x + y = 10, x − y = 4 হলে x, y কত?|x = 7, y = 3
+a + b = 5, ab = 6 হলে a² + b² কত?|25 − 12 = 13
+x + 1/x = 3 হলে x² + 1/x² কত?|9 − 2 = 7
+x + 1/x = 3 হলে x³ + 1/x³ কত?|27 − 9 = 18
+3ˣ = 81 হলে x কত?|4
+log₁₀ 1000 = ?|3`,
+"জ্যামিতি ও ধারা":`ত্রিভুজের কোণ ১:২:৩ হলে কোণগুলো?|৩০°, ৬০°, ৯০°
+১২ × ৫ মিটার আয়তক্ষেত্রের ক্ষেত্রফল, পরিসীমা ও কর্ণ?|৬০ বর্গমিটার, ৩৪ মিটার, ১৩ মিটার
+৭ সেমি ব্যাসার্ধের বৃত্তের পরিধি ও ক্ষেত্রফল (π = ২২/৭)?|৪৪ সেমি, ১৫৪ বর্গসেমি
+২, ৬, ১২, ২০, ৩০, ___?|৪২
+১ থেকে ১০০ পর্যন্ত যোগফল?|৫০৫০
+১ থেকে ১০০-এর মধ্যে মৌলিক সংখ্যা কয়টি?|২৫টি`},
+"বাংলাদেশ":{
+"ইতিহাস ও মুক্তিযুদ্ধ":`ভাষা আন্দোলনের শহীদ দিবস কবে?|২১ ফেব্রুয়ারি ১৯৫২
+ইউনেস্কো কবে ২১ ফেব্রুয়ারিকে আন্তর্জাতিক মাতৃভাষা দিবস ঘোষণা করে?|১৭ নভেম্বর ১৯৯৯
+স্বাধীনতা দিবস কবে?|২৬ মার্চ
+বিজয় দিবস কবে?|১৬ ডিসেম্বর
+মুজিবনগর সরকার কবে গঠিত হয়?|১০ এপ্রিল ১৯৭১ (শপথ ১৭ এপ্রিল)
+অস্থায়ী রাষ্ট্রপতি কে ছিলেন?|সৈয়দ নজরুল ইসলাম
+প্রথম প্রধানমন্ত্রী কে?|তাজউদ্দীন আহমদ
+মুক্তিযুদ্ধে কয়টি সেক্টর ছিল?|১১টি
+বীরশ্রেষ্ঠ কতজন?|৭ জন`,
+"সংবিধান ও প্রশাসন":`সংবিধান কবে গৃহীত হয়?|৪ নভেম্বর ১৯৭২
+সংবিধান কবে কার্যকর হয়?|১৬ ডিসেম্বর ১৯৭২
+সংবিধানে কয়টি ভাগ ও অনুচ্ছেদ?|১১টি ভাগ, ১৫৩টি অনুচ্ছেদ
+জাতীয় সংসদের আসন কত?|৩০০ সাধারণ ও ৫০ সংরক্ষিত নারী আসন
+বিভাগ ও জেলা কয়টি?|৮টি বিভাগ, ৬৪টি জেলা
+আয়তনে সবচেয়ে বড় জেলা?|রাঙামাটি
+আয়তনে সবচেয়ে ছোট জেলা?|নারায়ণগঞ্জ
+কেন্দ্রীয় ব্যাংকের নাম?|বাংলাদেশ ব্যাংক`,
+"জাতীয় বিষয় ও স্থাপনা":`জাতীয় ফুল, ফল ও পাখি?|শাপলা, কাঁঠাল, দোয়েল
+জাতীয় পশু ও মাছ?|রয়েল বেঙ্গল টাইগার, ইলিশ
+জাতীয় পতাকার দৈর্ঘ্য ও প্রস্থের অনুপাত?|১০:৬
+জাতীয় স্মৃতিসৌধের স্থপতি?|সৈয়দ মাইনুল হোসেন
+কেন্দ্রীয় শহীদ মিনারের স্থপতি?|হামিদুর রহমান
+জাতীয় সংসদ ভবনের স্থপতি?|লুই আই কান
+সুন্দরবন কবে বিশ্ব ঐতিহ্যের তালিকায় আসে?|১৯৯৭
+পদ্মা সেতু কবে উদ্বোধন হয়?|২৫ জুন ২০২২
+বাংলাদেশ কবে জাতিসংঘের সদস্য হয়?|১৭ সেপ্টেম্বর ১৯৭৪`},
+"আন্তর্জাতিক":{
+"সংস্থা":`জাতিসংঘ কবে প্রতিষ্ঠিত হয়?|২৪ অক্টোবর ১৯৪৫
+জাতিসংঘের সদর দপ্তর কোথায়?|নিউইয়র্ক
+জাতিসংঘের সদস্য দেশ কত?|১৯৩টি
+নিরাপত্তা পরিষদের স্থায়ী সদস্য কারা?|যুক্তরাষ্ট্র, যুক্তরাজ্য, ফ্রান্স, রাশিয়া, চীন
+WHO-র সদর দপ্তর?|জেনেভা
+UNESCO-র সদর দপ্তর?|প্যারিস
+FAO-র সদর দপ্তর?|রোম
+IMF-এর সদর দপ্তর?|ওয়াশিংটন ডিসি
+আন্তর্জাতিক বিচার আদালত কোথায়?|হেগ
+সার্ক কবে প্রতিষ্ঠিত হয় ও সচিবালয় কোথায়?|১৯৮৫, কাঠমান্ডু
+আসিয়ান সচিবালয় কোথায়?|জাকার্তা
+ওআইসি-র সদর দপ্তর?|জেদ্দা`,
+"বিশ্ব পরিচিতি":`প্রথম বিশ্বযুদ্ধের সময়কাল?|১৯১৪–১৯১৮
+দ্বিতীয় বিশ্বযুদ্ধের সময়কাল?|১৯৩৯–১৯৪৫
+বৃহত্তম মহাদেশ ও মহাসাগর?|এশিয়া, প্রশান্ত মহাসাগর
+আয়তনে সবচেয়ে ছোট দেশ?|ভ্যাটিকান সিটি
+বৃহত্তম উষ্ণ মরুভূমি?|সাহারা
+জাপানের রাজধানী ও মুদ্রা?|টোকিও, ইয়েন
+অস্ট্রেলিয়ার রাজধানী?|ক্যানবেরা
+কানাডার রাজধানী?|অটোয়া
+তুরস্কের রাজধানী?|আঙ্কারা
+ভুটানের রাজধানী?|থিম্পু
+চাঁদে প্রথম পা রাখেন কে, কবে?|নিল আর্মস্ট্রং, ১৯৬৯`},
+"বিজ্ঞান ও আইসিটি":{
+"সাধারণ বিজ্ঞান":`পানির রাসায়নিক সংকেত?|H₂O
+খাবার লবণের সংকেত?|NaCl
+বায়ুতে সবচেয়ে বেশি কোন গ্যাস?|নাইট্রোজেন (প্রায় ৭৮%)
+ভিটামিন সি-র অভাবে কোন রোগ হয়?|স্কার্ভি
+ভিটামিন ডি-র অভাবে শিশুদের কোন রোগ হয়?|রিকেটস
+রাতকানা কোন ভিটামিনের অভাবে হয়?|ভিটামিন এ
+পূর্ণবয়স্ক মানুষের হাড় কয়টি?|২০৬টি
+শরীরের সবচেয়ে বড় অঙ্গ ও গ্রন্থি?|ত্বক, যকৃৎ
+ইনসুলিন কোথা থেকে নিঃসৃত হয়?|অগ্ন্যাশয়
+বলের একক কী?|নিউটন
+আলোর বেগ কত?|প্রায় ৩ লক্ষ কিমি/সেকেন্ড
+শব্দ কোন মাধ্যমে চলতে পারে না?|শূন্যস্থানে
+কত তাপমাত্রায় পানির ঘনত্ব সর্বোচ্চ?|৪° সেলসিয়াস`,
+"আইসিটি":`CPU-র পূর্ণরূপ?|Central Processing Unit
+RAM কী ধরনের মেমরি?|অস্থায়ী (volatile)
+১ বাইট সমান কত বিট?|৮
+১ কিলোবাইট সমান কত বাইট?|১০২৪ (বাইনারি হিসাবে)
+কম্পিউটারের জনক কাকে বলা হয়?|চার্লস ব্যাবেজ
+WWW কে উদ্ভাবন করেন?|টিম বার্নার্স-লি
+দশমিক ১০-এর বাইনারি?|১০১০
+দুটি ইনপুট ও দুটি আউটপুট ডিভাইস?|কিবোর্ড, মাউস; মনিটর, প্রিন্টার
+কপি, পেস্ট, আনডু ও সেভের শর্টকাট?|Ctrl+C, Ctrl+V, Ctrl+Z, Ctrl+S
+হিসাব ও স্প্রেডশিটের জন্য কোন সফটওয়্যার?|Microsoft Excel
+LAN-এর পূর্ণরূপ?|Local Area Network
+PDF-এর পূর্ণরূপ?|Portable Document Format`}};
+
+
+const KEY='chakriTask1';let P={best:{},wrong:[],mine:{},custom:[],mode:'mcq'};
+try{P=Object.assign(P,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const bn=n=>Number(n).toLocaleString('bn-BD',{useGrouping:false});
+let Q={},T=[],GROUP={};
+function index(){Q={};T=[];GROUP={};const G={};
+ for(const s in D){G[s]={};for(const t in D[s])G[s][t]=D[s][t].split('\n').map(l=>l.split('|'))}
+ for(const s in window.BANK||{})for(const t in BANK[s]){G[s]=G[s]||{};G[s][t]=(G[s][t]||[]).concat(BANK[s][t])}
+ for(const[s,q,a]of P.custom){G[s]=G[s]||{};(G[s]['আমার যোগ করা']=G[s]['আমার যোগ করা']||[]).push([q,a])}
+ for(const s in G)for(const t in G[s]){const ids=[],pool=G[s][t].map(x=>x[1]);for(const[q,a]of G[s][t]){if(!(q in Q))ids.push(q);Q[q]=a;GROUP[q]=pool}
+  const n=Math.ceil(ids.length/15),size=Math.ceil(ids.length/n);
+  for(let k=0;k<n;k++)T.push({s,t:n>1?t+' — পর্ব '+bn(k+1):t,id:s+'/'+t+(k?'/'+(k+1):''),ids:ids.slice(k*size,(k+1)*size)})}}
+const SUB=Object.keys(D);
+let V={page:'home',sub:SUB[0]},S=null,resetAsk=false;
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+function el(tag,text,cls,on){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;if(on)e.onclick=on;return e}
+const add=(...x)=>app.append(...x);
+const row=(...x)=>{const r=el('div',null,'row');r.append(...x);return r};
+const box=(...x)=>{const r=el('div',null,'box');r.append(...x);return r};
+function bar(f){const b=el('div',null,'bar'),i=el('i');i.style.width=f*100+'%';b.append(i);return b}
+function go(page,extra){V=Object.assign(V,{page},extra);S=null;render();scrollTo(0,0)}
+const rnd=n=>Math.random()*n|0;
+function mix(a,n){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)}
+function options(q){const a=Q[q],m=q.match(/:\s*([^:?]+?)\s*\/\s*([^\/?]+)\?$/);
+ if(m&&/বানান|spelling/i.test(q))return mix([m[1],m[2]],2);
+ let pool=[...new Set(GROUP[q]||[])].filter(x=>x!==a);
+ if(pool.length<3)pool=[...new Set([...pool,...mix(Object.values(Q),20)])].filter(x=>x!==a);
+ return mix([a,...mix(pool,3)],4)}
+const norm=s=>String(s).normalize('NFC').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).toLowerCase().replace(/\([^)]*\)/g,'').replace(/[\s,.।'"‘’“”!?°-]/g,'').replace(/টি$|জন$/,'');
+function correct(input,a){const v=norm(input);if(!v)return false;
+ const last=a.split('=').pop();
+ if([a,last,...a.split(' / ')].some(x=>norm(x)===v))return true;
+ const num=s=>(String(s).replace(/(\d),(?=\d{3})/g,'$1').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).match(/\d+(\.\d+)?/g)||[]).join();
+ return /^[\d০-৯.,\s%]+$/.test(input)&&!/[\/−+]/.test(last)&&num(input)===num(last)}
+function start(id,title,ids){if(!ids.length)return;S={id,title,q:ids.slice(),i:0,ok:0,miss:[],val:'',done:null,opts:null};render();scrollTo(0,0)}
+function record(q,ok,val){if(ok){P.wrong=P.wrong.filter(x=>x!==q);delete P.mine[q]}else{if(!P.wrong.includes(q))P.wrong.push(q);P.mine[q]=val}save()}
+function submit(){const q=S.q[S.i];if(!S.val.trim()||S.done!==null)return;const ok=P.mode==='mcq'?S.val===Q[q]:correct(S.val,Q[q]);S.done=ok;if(ok)S.ok++;else S.miss.push(q);record(q,ok,S.val);render()}
+function next(){S.i++;S.val='';S.done=null;S.opts=null;if(S.i===S.q.length&&S.id){P.best[S.id]=Math.max(P.best[S.id]||0,S.ok);save()}render()}
+function quiz(){
+ add(el('button','← ফিরে যান','',()=>{S=null;render()}),el('h2',S.title),bar(S.i/S.q.length));
+ if(S.i>=S.q.length){const pass=S.ok>=S.q.length*.8;
+  add(box(el('h2','ফলাফল'),el('p',`${bn(S.q.length)}টির মধ্যে সঠিক ${bn(S.ok)}টি, ভুল ${bn(S.q.length-S.ok)}টি। ${pass?'উত্তীর্ণ।':'৮০% পেতে আবার চেষ্টা করুন।'}`)));
+  for(const q of S.miss)add(box(el('div',q),el('div','সঠিক উত্তর: '+Q[q],'ans')));
+  add(row(el('button','ভুল খাতায় যান','go',()=>go('wrong')),el('button','হোম','',()=>go('home'))));return}
+ const q=S.q[S.i],locked=S.done!==null;
+ const mode=(m,t)=>{const b=el('button',t,P.mode===m?'go':'',()=>{P.mode=m;S.val='';save();render()});b.disabled=locked;return b};
+ add(row(mode('mcq','অপশন বেছে'),mode('write','লিখে উত্তর')));
+ const c=box(el('p',`প্রশ্ন ${bn(S.i+1)} / ${bn(S.q.length)}`),el('div',q));let inp=null;
+ const sub=el('button','উত্তর সাবমিট','go',submit);sub.disabled=!S.val.trim();
+ if(P.mode==='mcq'){S.opts=S.opts||options(q);for(const o of S.opts){let k='opt';if(locked)k+=o===Q[q]?' right':o===S.val?' wrong':'';else if(o===S.val)k+=' sel';
+   const b=el('button',o,k,()=>{S.val=o;render()});b.disabled=locked;c.append(b)}}
+ else{inp=el('input');inp.id='answer';inp.placeholder='আপনার উত্তর লিখুন';inp.value=S.val;inp.disabled=locked;inp.autocomplete='off';
+  inp.oninput=()=>{S.val=inp.value;sub.disabled=!S.val.trim()};inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)submit()};c.append(inp)}
+ add(c);
+ if(!locked){add(row(sub));return}
+ add(box(el('div',S.done?'✓ সঠিক হয়েছে':'✗ মেলেনি',S.done?'ans':'bad'),el('div','সঠিক উত্তর: '+Q[q],'ans')));
+ const r=row(el('button',S.i+1<S.q.length?'পরের প্রশ্ন':'ফলাফল দেখুন','go',next));
+ if(!S.done&&P.mode==='write')r.append(el('button','আমার উত্তরও ঠিক ছিল','',()=>{S.done=true;S.ok++;S.miss.pop();record(q,true);render()}));
+ add(r)}
+function chips(){return row(...SUB.map(s=>el('button',s,V.sub===s?'go':'',()=>{V.sub=s;render()})))}
+function study(){const t=T.find(x=>x.id===V.lesson);
+ if(t){add(el('button','← পাঠ তালিকা','',()=>go('study',{lesson:null})),el('h2',t.t));
+  t.ids.forEach((q,i)=>add(box(el('div',bn(i+1)+'. '+q),el('div',Q[q],'ans'))));
+  add(row(el('button','এই পাঠের টাস্ক দিন','go',()=>start(t.id,t.t,t.ids))));return}
+ add(el('h2','পাঠ: আগে শিখুন'),chips());const g=el('div',null,'grid');
+ for(const t of T.filter(t=>t.s===V.sub))g.append(box(el('div',t.t),el('p',`${bn(t.ids.length)}টি প্রশ্ন`),el('button','পড়ুন','go',()=>go('study',{lesson:t.id}))));add(g)}
+function tasks(){add(el('h2','টাস্ক'),el('p','৮০% সঠিক হলে টাস্ক সম্পন্ন।'),chips());const g=el('div',null,'grid');
+ for(const t of T.filter(t=>t.s===V.sub)){const b=P.best[t.id];g.append(box(el('div',(b>=t.ids.length*.8?'✓ ':'')+t.t),el('p',b!=null?`সেরা ফল ${bn(b)}/${bn(t.ids.length)}`:`${bn(t.ids.length)}টি প্রশ্ন`),row(el('button','শিখুন','',()=>go('study',{lesson:t.id,sub:t.s})),el('button','টাস্ক দিন','go',()=>start(t.id,t.t,t.ids)))))}add(g)}
+const all=(...s)=>[...new Set(T.filter(t=>s.includes(t.s)).flatMap(t=>t.ids))];
+function fresh(){const R=(a,b)=>a+rnd(b-a+1),out=[],pool=[];
+ const gens=[()=>{const p=R(1,19)*5,b=R(2,90)*20;return[`${bn(b)}-এর ${bn(p)}% কত?`,bn(b*p/100)]},
+  ()=>{const P0=R(2,90)*500,r=R(4,12),t=R(2,6);return[`${bn(P0)} টাকার ${bn(r)}% হারে ${bn(t)} বছরের সরল সুদ কত?`,bn(P0*r*t/100)+' টাকা']},
+  ()=>{const a=R(20,400),b=R(20,400),c=R(20,400);return[`${bn(a)}, ${bn(b)}, ${bn(c)}-এর যোগফল থেকে ${bn(Math.min(a,b,c))} বাদ দিলে কত?`,bn(a+b+c-Math.min(a,b,c))]},
+  ()=>{const x=R(2,60),a=R(2,12),b=R(1,90);return[`${a}x + ${b} = ${a*x+b} হলে x কত?`,String(x)]},
+  ()=>{const l=R(6,80),w=R(3,50);return[`দৈর্ঘ্য ${bn(l)} ও প্রস্থ ${bn(w)} মিটার হলে ক্ষেত্রফল কত?`,bn(l*w)+' বর্গমিটার']},
+  ()=>{const s=R(1,60),d=R(3,25);return[`${[0,1,2,3].map(i=>bn(s+i*d)).join(', ')}, ___ পরের সংখ্যা?`,bn(s+4*d)]}];
+ for(let i=0;out.length<15&&i<200;i++){const g=gens[out.length%gens.length],[q,a]=g();if(out.includes(q))continue;out.push(q);pool.push([q,a,g])}
+ for(const[q,a,g]of pool){Q[q]=a;GROUP[q]=[a,g()[1],g()[1],g()[1],g()[1]]}
+ start(null,'নতুন অঙ্ক',out)}
+function home(){const done=T.filter(t=>P.best[t.id]>=t.ids.length*.8).length;
+ add(el('h2','স্বাগতম'),el('p',`প্রশ্ন ব্যাংকে ${bn(Object.keys(all(...SUB)).length)}টি প্রশ্ন আছে। আগে পাঠ পড়ুন, তারপর টাস্ক দিন।`),bar(done/T.length),el('p',`${bn(T.length)}টি টাস্কের ${bn(done)}টি সম্পন্ন`));
+ const g=el('div',null,'grid');
+ const card=(h,d,label,fn)=>g.append(box(el('div',h),el('p',d),el('button',label,'go',fn)));
+ card('পাঠ','প্রশ্ন ও উত্তর পড়ে শিখুন','শিখতে যান',()=>go('study',{lesson:null}));
+ card('টাস্ক','বিষয়ভিত্তিক পরীক্ষা','টাস্ক দিন',()=>go('task'));
+ card('মডেল টেস্ট','বাংলা ২০, ইংরেজি ২০, গণিত ২০, সাধারণ জ্ঞান ১০','শুরু করুন',()=>start(null,'মডেল টেস্ট',[...mix(all('বাংলা'),20),...mix(all('ইংরেজি'),20),...mix(all('গণিত'),20),...mix(all('বাংলাদেশ','আন্তর্জাতিক','বিজ্ঞান ও আইসিটি'),10)]));
+ card('নতুন অঙ্ক','প্রতিবার নতুন সংখ্যার ১৫টি অঙ্ক','অঙ্ক নিন',fresh);
+ add(g)}
+function wrong(){const list=P.wrong.filter(q=>Q[q]);add(el('h2',`ভুল খাতা (${bn(list.length)})`));
+ if(!list.length){add(el('p','এখনো কোনো ভুল জমা নেই। টাস্কে ভুল হলে প্রশ্নটি এখানে আসবে।'));return}
+ add(el('p','আগে পড়ুন, তারপর আবার পরীক্ষা দিন। সঠিক হলে খাতা থেকে সরে যাবে।'),row(el('button','ভুলগুলোর পরীক্ষা দিন','go',()=>start(null,'ভুল খাতার পরীক্ষা',list))));
+ for(const q of list)add(box(el('div',q),el('div','আপনার উত্তর: '+(P.mine[q]||'—'),'bad'),el('div','সঠিক উত্তর: '+Q[q],'ans')))}
+function mine(){add(el('h2','প্রশ্ন যোগ করুন'),el('p','প্রতি লাইনে একটি করে লিখুন: প্রশ্ন | উত্তর'));
+ const sel=el('select');sel.id='subject';SUB.forEach(s=>sel.append(el('option',s)));
+ const ta=el('textarea');ta.id='newq';ta.placeholder='বাংলাদেশের জাতীয় খেলা কী? | কাবাডি';
+ const msg=el('p',V.msg||'');V.msg='';
+ add(sel,ta,row(el('button','যোগ করুন','go',()=>{let n=0;const left=[];
+  for(const l of ta.value.split('\n')){if(!l.trim())continue;const i=l.indexOf('|'),q=l.slice(0,i).trim(),a=l.slice(i+1).trim();if(i<0||!q||!a||Q[q]){left.push(l);continue}P.custom.push([sel.value,q,a]);Q[q]=a;n++}
+  save();index();V.msg=`${bn(n)}টি যোগ হয়েছে।`+(left.length?` ${bn(left.length)}টি হয়নি: | চিহ্ন নেই বা প্রশ্নটি আগেই আছে।`:'');render();if(left.length)document.getElementById('newq').value=left.join('\n')})),msg);
+ P.custom.forEach((c,i)=>add(box(el('div',c[1]),el('div',c[2],'ans'),el('p',c[0]),el('button','মুছুন','',()=>{P.custom.splice(i,1);save();index();render()}))));
+ add(el('h2','অগ্রগতি'),el('button',resetAsk?'আবার চাপলে ফলাফল ও ভুল খাতা মুছে যাবে':'অগ্রগতি মুছুন','',()=>{if(resetAsk){P.best={};P.wrong=[];P.mine={};save()}resetAsk=!resetAsk;render()}))}
+const PAGES=[['home','হোম',home],['study','পাঠ',study],['task','টাস্ক',tasks],['wrong','ভুল খাতা',wrong],['mine','প্রশ্ন যোগ',mine]];
+function render(){nav.textContent='';for(const[p,t]of PAGES)nav.append(el('button',t,V.page===p?'on':'',()=>go(p,p==='study'?{lesson:null}:{})));
+ app.textContent='';S?quiz():PAGES.find(x=>x[0]===V.page)[2]()}
+index();
+window.claude?.hot?.snapshot?.(()=>({V,S}));
+const boot=d=>{if(d&&d.V)V=d.V;if(d&&d.S&&d.S.q.every(q=>Q[q]))S=d.S;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+</script>
+</body>
+</html>
